@@ -1,0 +1,51 @@
+# DMS repository-wide ignore rules.
+# Each app folder keeps its own .gitignore as well; these rules add secret protection
+# for the whole repository, including the future backend/ folder.
+#
+# Firebase CLIENT configuration with API keys is NOT committed in this repository.
+# Each file has a committed .example template; see FIREBASE_SETUP.md.
+
+# Environment files (secrets). Only the example file with variable names is committed.
+.env
+.env.*
+!.env.example
+
+# Service-account JSON files and Firebase Admin SDK credentials.
+# Keep these outside the repository; never commit them.
+*service-account*.json
+*service_account*.json
+*serviceAccount*.json
+*serviceaccount*.json
+*firebase-adminsdk*.json
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Python (backend)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Firebase CLI cache
+.firebase/
+
+# Firebase secrets and environment variables
+secrets/
+.env
+.vscode/
+
+# Firebase client configuration (API keys): create locally from the .example templates
+patient_interface/lib/firebase_options.dart
+patient_interface/android/app/google-services.json
+caregiver_app/lib/firebase_options.dart
+caregiver_app/android/app/google-services.json
+doctor_dashboard/js/config.js
+sensor_simulator/firebase-config.js
+**/GoogleService-Info.plist
+
+# Licensed data: the Bahrain Food Composition Table is not distributed
+backend/data/bahrain_food_database.json

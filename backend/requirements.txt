@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+pydantic-settings
+firebase-admin
+python-dotenv
+pytest
+httpx
+tzdata
+anthropic>=2.12,<3
+Pillow>=12,<14
+
+PyJWT>=2.8         # GMP service assertions (already installed as a firebase-admin dependency)
+reportlab>=4.2,<5
+arabic-reshaper>=3.0,<4
+python-bidi>=0.6,<1

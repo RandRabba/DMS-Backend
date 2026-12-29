@@ -1,0 +1,43 @@
+# patient_interface
+
+The DMS Patient App (Flutter). It talks to Firebase directly (sign-in, readings, alerts); see
+`firebase/README.md` at the root of the repository.
+
+## Notifications and SOS
+
+**Summary > Notifications** lists the alerts a reading raised and the SOS you sent. A critical alert
+that reached your caregiver says "Caregiver notified", and "Seen by your caregiver" once they have opened
+it in their app (pull down on the list to refresh). **Emergency SOS** records an alert in your own list
+even when no caregiver was added; it only notifies a caregiver who has been added.
+
+## Link with your doctor (needs the backend)
+
+**Profile > Link with your doctor** takes the code the doctor made in the dashboard
+(**Patients > Link a patient**) and sends it to the DMS backend (`backend/`), which links the patient to
+that doctor. The app also uses the backend for unlinking from the doctor, changing the email, the health
+reports, and registering the phone for push notifications.
+
+1. Start the backend: `uvicorn app.main:app --reload` in `backend/` (see `backend/README.md`).
+2. Run the app on Chrome: `flutter run -d chrome`. The default address `http://127.0.0.1:8000/api/v1` works.
+3. Another device needs its own address, set with `--dart-define`, for example the Android emulator:
+   `flutter run --dart-define=BACKEND_URL=http://10.0.2.2:8000/api/v1`.
+   A real phone cannot reach `127.0.0.1` on your computer: the backend has to be hosted first.
+
+Scanning the QR code from the dashboard is not built yet: the code is typed.
+
+## Chat with your doctor
+
+**Profile > Care team > Chat with your doctor** is a conversation with the doctor you linked with, stored in Firestore
+(`conversations/...`, see `firebase/README.md`) and shared with the doctor dashboard. The app reads and writes it
+directly, under the Firestore rules, and polls every 5 seconds while the chat is open (`lib/firestore_chat.dart`).
+Without a linked doctor the chat says to link first. With one, it opens the conversation directly.
+
+**Profile > Care team > My medications** starts with **Today's doses**: every dose of today's medications with a tick
+to mark it as taken (saved in `patients/{uid}/doses`, `lib/firestore_doses.dart`; the doctor's dashboard counts them
+for the adherence). It then lists the medications the doctor prescribed: the ones to take now (dose, how often, at
+what times, since when), then the earlier ones (stopped, replaced or finished). The medications themselves are read
+only; they come from the prescriptions the dashboard sends when the doctor saves a consultation
+(`lib/firestore_prescriptions.dart`, `conversations/{id}/prescriptions`). If the doses taken cannot be loaded (for
+example the rules are not deployed yet) the medications still show and the ticks are off. Pull down to refresh.
+
+After updating, **deploy the new rules**: `firebase deploy --only firestore` in the `firebase` folder.
